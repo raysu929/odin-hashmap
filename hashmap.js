@@ -43,5 +43,18 @@ class HashMap{
     }
     return null;
   }
+  has(key){
+        const index = this.hash(key);
+        const bucket = this.buckets[index];
+
+if(!bucket) return false;
+
+for(let pair of bucket){
+  if (pair[0] === key) {
+    return true;
+  }
+}
+return false;
+  }
 }
 
