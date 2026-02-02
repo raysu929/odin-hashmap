@@ -29,5 +29,19 @@ class HashMap{
     }
     this.buckets[index].push([key,value]);
   }
+
+  get(key){
+    const index = this.hash(key);
+    const bucket = this.buckets[index];
+
+    if (!bucket) return null;
+
+    for(let pair of bucket){
+      if (pair[0] === key){
+        return pair[1];
+      }
+    }
+    return null;
+  }
 }
 
