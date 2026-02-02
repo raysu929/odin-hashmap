@@ -2,7 +2,9 @@ class HashMap{
   constructor(loadFactor = 0.75, capacity = 16){
     this.loadFactor = loadFactor;
     this.capacity = capacity;
+    this.buckets = new Array(this.capacity);
   }
+
   hash(key){
  let hashCode = 0;
 
@@ -11,6 +13,21 @@ class HashMap{
    hashCode = primeNumber * hashCode + key.charCodeAt(i);
  }
 
- return hashCode;
+ return hashCode % this.capacity;
+  }
+  set(key, value){
+    const index = this.hash(key);
+
+    if (!this.buckets[index]){
+      this.buckets[index] = [];
+    }
+    for(let pair of this.buckets[index]){
+      if (pair[0] === key){
+        pair[1] = value;
+        return;
+      }
+    }
+    this.buckets[index].push([key,value]);
   }
 }
+
