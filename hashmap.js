@@ -119,3 +119,4 @@ return false;
   }
 }
 
+module.exports = HashMap;
