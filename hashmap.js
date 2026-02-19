@@ -71,5 +71,15 @@ for (let i = 0; i < bucket.length; i++) {
 return false;
 
   }
+  length(){
+    let count = 0;
+
+    for(let bucket of this.buckets){
+      if (bucket){
+        count += bucket.length;
+      }
+    }
+    return count;
+  }
 }
 
