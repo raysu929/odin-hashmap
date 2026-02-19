@@ -95,5 +95,16 @@ return false;
     }
     return keysArr;
   }
+  values(){
+    const valueArr = [];
+    for (let bucket of this.buckets){
+      if (bucket){
+        for(let pair of bucket){
+          valueArr.push(pair[1]);
+        }
+      }
+    }
+    return valueArr;
+  }
 }
 
