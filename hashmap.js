@@ -106,5 +106,16 @@ return false;
     }
     return valueArr;
   }
+  entries(){
+    const entriesArr = [];
+    for (let bucket of this.buckets) {
+      if (bucket) {
+        for (let pair of bucket) {
+          entriesArr.push(pair);
+        }
+      }
+    }
+    return entriesArr;
+  }
 }
 
