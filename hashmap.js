@@ -84,5 +84,16 @@ return false;
   clear(){
     this.buckets = new Array(this.capacity);
   }
+  keys(){
+    const keysArr = [];
+    for(let bucket of this.buckets){
+      if (bucket){
+        for (let pair of bucket){
+          keysArr.push(pair[0]);
+        }
+      }
+    }
+    return keysArr;
+  }
 }
 
